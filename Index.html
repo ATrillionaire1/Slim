@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EpicCare Ambulatory Certification Practice Exam — CLN251-252</title>
+<style>
+  :root {
+    --navy-900: #0f172a;
+    --navy-800: #1e293b;
+    --navy-700: #334155;
+    --epic-blue: #1d4ed8;
+    --epic-blue-light: #eff6ff;
+    --epic-blue-border: #93c5fd;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-800: #1e293b;
+    --green-bg: #dcfce7;
+    --green-bg-soft: #f0fdf4;
+    --green-border: #16a34a;
+    --green-text: #14532d;
+    --red-bg: #fee2e2;
+    --red-bg-soft: #fef2f2;
+    --red-border: #dc2626;
+    --red-text: #7f1d1d;
+    --amber-bg: #fef3c7;
+    --amber-border: #d97706;
+    --amber-text: #78350f;
+    --radius-lg: 12px;
+    --radius-md: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.10);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--slate-100);
+    color: var(--slate-800);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Proctored Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: #ffffff;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: var(--epic-blue);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  .topbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hud-pill {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hud-pill.timer-warn {
+    background: rgba(217, 119, 6, 0.35);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+
+  .hud-pill.timer-crit {
+    background: rgba(220, 38, 38, 0.45);
+    border-color: #f87171;
+    color: #fee2e2;
+  }
+
+  .btn {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--epic-blue);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #1e40af;
+  }
+
+  .btn-success {
+    background: #15803d;
+    color: #fff;
+  }
+  .btn-success:hover:not(:disabled) {
+    background: #166534;
+  }
+
+  .btn-outline-light {
+    background: transparent;
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-outline-light:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-danger-outline {
+    background: rgba(220, 38, 38, 0.16);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+  }
+  .btn-danger-outline:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.32);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--slate-800);
+    border: 1px solid var(--slate-300);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--slate-50);
+    border-color: var(--slate-500);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1280px;
+    width: 100%;
+    margin: 22px auto;
+    padding: 0 20px;
+    flex: 1;
+  }
+
+  /* Start Screen */
+  .start-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 36px;
+    max-width: 820px;
+    margin: 20px auto;
+    border-top: 6px solid var(--epic-blue);
+  }
+
+  .start-card h1 {
+    font-size: 1.75rem;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+  }
+
+  .start-desc {
+    color: var(--slate-600);
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+
+  .spec-box {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+
+  .spec-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slate-500);
+    font-weight: 700;
+  }
+
+  .spec-value {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy-900);
+    margin-top: 2px;
+  }
+
+  .rules-box {
+    background: var(--epic-blue-light);
+    border: 1px solid var(--epic-blue-border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+
+  .rules-box h3 {
+    font-size: 0.95rem;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+  }
+
+  .rules-box ul {
+    margin-left: 20px;
+    font-size: 0.9rem;
+    color: #1e40af;
+  }
+
+  .rules-box li {
+    margin-bottom: 5px;
+  }
+
+  .config-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding: 16px;
+    background: var(--slate-50);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--slate-200);
+  }
+
+  .config-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .config-group label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--slate-600);
+  }
+
+  .config-group select {
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--slate-300);
+    font-size: 0.92rem;
+    background: #fff;
+  }
+
+  /* Exam Workspace Grid */
+  .exam-layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .exam-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Question Palette Sidebar */
+  .palette-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    border: 1px solid var(--slate-200);
+    position: sticky;
+    top: 76px;
+  }
+
+  .palette-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .palette-header h2 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--slate-600);
+  }
+
+  .palette-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--slate-600);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .dot-unanswered { background: var(--slate-200); border: 1px solid var(--slate-300); }
+  .dot-correct { background: var(--green-border); }
+  .dot-incorrect { background: var(--red-border); }
+  .dot-flag { background: #f59e0b; border-radius: 50%; }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .q-pill {
+    position: relative;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--slate-300);
+    background: var(--slate-50);
+    color: var(--slate-800);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+
+  .q-pill:hover {
+    border-color: var(--epic-blue);
+  }
+
+  .q-pill.active {
+    outline: 2.5px solid var(--epic-blue);
+    outline-offset: 1px;
+    z-index: 2;
+  }
+
+  .q-pill.correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-text);
+  }
+
+  .q-pill.incorrect {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-text);
+  }
+
+  .q-pill.flagged::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f59e0b;
+  }
+
+  /* Question Main Card */
+  .question-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+    border: 1px solid var(--slate-200);
+  }
+
+  .q-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .q-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .badge-num {
+    background: var(--navy-900);
+    color: #fff;
+  }
+
+  .badge-module {
+    background: var(--epic-blue-light);
+    color: #1e40af;
+    border: 1px solid var(--epic-blue-border);
+  }
+
+  .badge-type {
+    background: var(--slate-100);
+    color: var(--slate-700);
+    border: 1px solid var(--slate-300);
+  }
+
+  .badge-locked {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+
+  .q-stem {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--navy-900);
+    margin-bottom: 20px;
+    white-space: pre-line;
+  }
+
+  /* Option Cards (MC, TF, Multi-Select) */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+
+  .option-item:hover:not(.locked) {
+    border-color: var(--epic-blue);
+    background: var(--slate-50);
+  }
+
+  .option-item.selected:not(.locked) {
+    border-color: var(--epic-blue);
+    background: var(--epic-blue-light);
+  }
+
+  .option-item.locked {
+    cursor: not-allowed;
+  }
+
+  /* Red and Green Highlighting States */
+  .option-item.state-correct {
+    background-color: var(--green-bg) !important;
+    border-color: var(--green-border) !important;
+    color: var(--green-text) !important;
+  }
+
+  .option-item.state-incorrect {
+    background-color: var(--red-bg) !important;
+    border-color: var(--red-border) !important;
+    color: var(--red-text) !important;
+  }
+
+  .option-marker {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 6px;
+    border: 2px solid var(--slate-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    background: #fff;
+    color: var(--slate-700);
+    margin-top: 1px;
+  }
+
+  .option-item.selected:not(.locked) .option-marker {
+    border-color: var(--epic-blue);
+    background: var(--epic-blue);
+    color: #fff;
+  }
+
+  .option-item.state-correct .option-marker {
+    border-color: var(--green-border);
+    background: var(--green-border);
+    color: #fff;
+  }
+
+  .option-item.state-incorrect .option-marker {
+    border-color: var(--red-border);
+    background: var(--red-border);
+    color: #fff;
+  }
+
+  .option-content {
+    flex: 1;
+    font-size: 0.96rem;
+    font-weight: 500;
+  }
+
+  .option-status-tag {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .tag-green {
+    background: #16a34a;
+    color: #fff;
+  }
+
+  .tag-red {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  /* Matching Question Styles */
+  .matching-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 14px;
+    align-items: center;
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200);
+    background: var(--slate-50);
+  }
+
+  @media (max-width: 680px) {
+    .match-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .match-row.state-correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-text);
+  }
+
+  .match-row.state-incorrect {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-text);
+  }
+
+  .match-left {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .match-right select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1.5px solid var(--slate-300);
+    font-size: 0.9rem;
+    background: #fff;
+    color: var(--slate-800);
+  }
+
+  .match-row.state-correct .match-right select {
+    border-color: var(--green-border);
+    background: #f0fdf4;
+    color: var(--green-text);
+    font-weight: 700;
+  }
+
+  .match-row.state-incorrect .match-right select {
+    border-color: var(--red-border);
+    background: #fef2f2;
+    color: var(--red-text);
+    font-weight: 700;
+  }
+
+  .match-correction {
+    margin-top: 6px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--green-text);
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    padding: 4px 8px;
+    border-radius: 5px;
+    display: inline-block;
+  }
+
+  /* Sequence Ordering Styles */
+  .seq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .seq-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200);
+    background: #fff;
+  }
+
+  .seq-row.state-correct {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-text);
+  }
+
+  .seq-row.state-incorrect {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-text);
+  }
+
+  .seq-num {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    background: var(--navy-800);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .seq-row.state-correct .seq-num {
+    background: var(--green-border);
+  }
+
+  .seq-row.state-incorrect .seq-num {
+    background: var(--red-border);
+  }
+
+  .seq-text {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .seq-arrows {
+    display: flex;
+    gap: 5px;
+  }
+
+  .seq-btn {
+    padding: 4px 9px;
+    border: 1px solid var(--slate-300);
+    background: var(--slate-50);
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+
+  .seq-btn:hover:not(:disabled) {
+    background: var(--epic-blue-light);
+    border-color: var(--epic-blue);
+  }
+
+  .seq-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* Submit Action Bar */
+  .submit-row {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .lock-notice {
+    font-size: 0.83rem;
+    color: var(--slate-500);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Explanation Box */
+  .rationale-box {
+    margin-top: 22px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border-left: 5px solid var(--epic-blue);
+    background: var(--slate-50);
+  }
+
+  .rationale-box.res-pass {
+    border-left-color: var(--green-border);
+    background: var(--green-bg-soft);
+  }
+
+  .rationale-box.res-fail {
+    border-left-color: var(--red-border);
+    background: var(--red-bg-soft);
+  }
+
+  .rationale-title {
+    font-weight: 800;
+    font-size: 0.94rem;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rationale-box.res-pass .rationale-title {
+    color: var(--green-text);
+  }
+
+  .rationale-box.res-fail .rationale-title {
+    color: var(--red-text);
+  }
+
+  .rationale-text {
+    font-size: 0.92rem;
+    color: var(--slate-700);
+  }
+
+  /* Bottom Navigation */
+  .q-footer {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--slate-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Results Screen */
+  .results-wrapper {
+    max-width: 960px;
+    margin: 10px auto 40px;
+  }
+
+  .verdict-banner {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    color: #fff;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .verdict-banner.pass {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+  }
+
+  .verdict-banner.fail {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+  }
+
+  .verdict-status {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 800;
+    opacity: 0.9;
+  }
+
+  .verdict-heading {
+    font-size: 2.1rem;
+    font-weight: 900;
+    margin: 4px 0;
+  }
+
+  .verdict-sub {
+    font-size: 0.96rem;
+    opacity: 0.95;
+  }
+
+  .score-circle {
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    padding: 16px 26px;
+    text-align: center;
+  }
+
+  .score-big {
+    font-size: 2.3rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .score-raw {
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .domain-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--slate-200);
+    margin-bottom: 24px;
+  }
+
+  .domain-card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    color: var(--navy-900);
+  }
+
+  .domain-row {
+    margin-bottom: 14px;
+  }
+
+  .domain-row-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .bar-track {
+    height: 10px;
+    background: var(--slate-200);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Modal / Cheat Sheet Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    max-width: 780px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--slate-200);
+    margin-bottom: 16px;
+  }
+
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+  }
+
+  .cheat-table th, .cheat-table td {
+    border: 1px solid var(--slate-200);
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  .cheat-table th {
+    background: var(--slate-100);
+    font-weight: 700;
+  }
+
+  .footer-legal {
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 0.78rem;
+    color: var(--slate-500);
+    border-top: 1px solid var(--slate-200);
+    background: #fff;
+    margin-top: auto;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">EpicCare Ambulatory</span>
+    <div>
+      <div class="brand-title">CLN251–252 Certification Proctored Exam Simulator</div>
+      <div class="brand-sub">Configuring the Epic End User (Clinical &amp; Shared) • 65 Questions</div>
+    </div>
+  </div>
+
+  <div class="topbar-controls" id="examHud" style="display:none;">
+    <div class="hud-pill" id="timerPill" title="2-Hour Proctored Exam Timer">
+      <span>⏱</span>
+      <span id="timerDisplay">02:00:00</span>
+    </div>
+    <div class="hud-pill" id="progressPill">
+      <span>Progress:</span>
+      <span id="progressDisplay">0 / 65</span>
+    </div>
+    <button type="button" class="btn btn-outline-light" onclick="toggleCheatSheet(true)">📋 Master File Cheat Sheet</button>
+    <button type="button" class="btn btn-danger-outline" onclick="confirmRestart()">↺ Restart Exam</button>
+    <button type="button" class="btn btn-success" onclick="confirmFinish()">✓ Score Exam</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. START SCREEN -->
+  <section id="startScreen" class="start-card">
+    <h1>EpicCare Ambulatory Certification Exam (CLN251–252)</h1>
+    <p class="start-desc">
+      Full-length dynamic proctored exam simulation covering all modules of <strong>CLN251–252: Configuring the Epic End User (Clinical / Shared)</strong>.
+    </p>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <div class="spec-label">Total Questions</div>
+        <div class="spec-value">65 Items</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-label">Passing Threshold</div>
+        <div class="spec-value">80% (52 / 65)</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-label">Proctored Time Limit</div>
+        <div class="spec-value">2 Hours (120 Min)</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-label">Exam Format</div>
+        <div class="spec-value">Open Book / Cheat Sheet</div>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <h3>Proctored Exam Simulation Rules</h3>
+      <ul>
+        <li><strong>Immediate Grading &amp; Color Highlighting:</strong> Correct answers immediately highlight in <strong>Green</strong>; incorrect answers immediately highlight in <strong>Red</strong>.</li>
+        <li><strong>Strict Answer Locking:</strong> Once an answer is submitted, it is permanently locked. You <strong>cannot</strong> change any locked answer unless you restart the entire exam from the beginning.</li>
+        <li><strong>5 Interactive Question Formats:</strong> Includes Multiple Choice, Multi-Select (Choose All That Apply), True/False, 4-Pair Matching, and Sequence/Hierarchy Ordering.</li>
+        <li><strong>Real-World Scoring:</strong> Achieving <strong>80% or higher</strong> earns a <strong>PASS</strong> status matching official Epic certification and accreditation criteria.</li>
+      </ul>
+    </div>
+
+    <div class="config-row">
+      <div class="config-group">
+        <label for="modeSelect">Timer Mode</label>
+        <select id="modeSelect">
+          <option value="proctored" selected>Proctored Simulation (2-Hour Countdown)</option>
+          <option value="untimed">Untimed Practice Mode (Stopwatch Only)</option>
+        </select>
+      </div>
+      <div class="config-group">
+        <label for="orderSelect">Question Sequencing</label>
+        <select id="orderSelect">
+          <option value="blueprint" selected>Course Blueprint Order (Modules 2 → 10)</option>
+          <option value="shuffle">Randomized Proctored Order</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" style="width:100%; padding:14px; font-size:1.05rem;" onclick="startExam()">
+      Begin CLN251–252 Proctored Exam →
+    </button>
+  </section>
+
+  <!-- 2. ACTIVE EXAM WORKSPACE -->
+  <section id="examScreen" class="exam-layout hidden">
+    <aside class="palette-card">
+      <div class="palette-header">
+        <h2>Question Navigator</h2>
+        <button type="button" class="btn btn-secondary" style="padding:4px 9px; font-size:0.75rem;" onclick="jumpNextUnanswered()">Next Unanswered</button>
+      </div>
+      <div class="palette-legend">
+        <span class="legend-item"><i class="dot dot-unanswered"></i> Open</span>
+        <span class="legend-item"><i class="dot dot-correct"></i> Correct</span>
+        <span class="legend-item"><i class="dot dot-incorrect"></i> Incorrect</span>
+        <span class="legend-item"><i class="dot dot-flag"></i> Flagged</span>
+      </div>
+      <div id="paletteGrid" class="palette-grid"></div>
+    </aside>
+
+    <div class="question-card" id="questionCard">
+      <!-- Rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- 3. FINAL SCORE REPORT -->
+  <section id="resultsScreen" class="results-wrapper hidden">
+    <!-- Rendered dynamically -->
+  </section>
+</main>
+
+<!-- MASTER FILE CHEAT SHEET MODAL -->
+<div id="cheatModal" class="modal-backdrop" onclick="if(event.target===this) toggleCheatSheet(false)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>CLN251 / CLN252 Master File &amp; Keystroke Cheat Sheet</h2>
+      <button type="button" class="btn btn-secondary" onclick="toggleCheatSheet(false)">✕ Close</button>
+    </div>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Master File</th>
+          <th>INI</th>
+          <th>Built In</th>
+          <th>Primary Purpose &amp; Key Rules</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Report</strong></td><td><code>LRP</code></td><td>Text</td><td>Read-only data display; made of shared Print Groups (<code>LPG</code>).</td></tr>
+        <tr><td><strong>Print Group</strong></td><td><code>LPG</code></td><td>Text</td><td>Pulls Chronicles items &amp; formats display; shared across reports.</td></tr>
+        <tr><td><strong>Profile</strong></td><td><code>LPR</code></td><td>Text</td><td>Details within activities; 6-level hierarchy (EMP → ECL → DEP → Location EAF → Service Area EAF → LSD); item-by-item; multi-response is all-or-nothing.</td></tr>
+        <tr><td><strong>Workflow Engine Rule</strong></td><td><code>LOR</code></td><td>Hyperspace</td><td>Patient workspace based on context (<strong>MANSS</strong>: More menu, Activity tabs, Navigators, Sidebar, Storyboard); linked to Profiles (<code>LPR</code>).</td></tr>
+        <tr><td><strong>Navigator</strong></td><td><code>LVN</code></td><td>Hyperspace</td><td>Guides workflow; 3 record types in LVN: Templates (<code>T_</code>), Topics (<code>TOPIC_</code>), Sections (<code>SEC_</code>).</td></tr>
+        <tr><td><strong>Role</strong></td><td><code>E2R</code></td><td>Hyperspace</td><td>Layout &amp; behavior upon login; required to log in; max workspaces (ceiling = 5; startup tabs = 1), last login dept, startup activities (<code>E2N</code>), menus (<code>E2U</code>).</td></tr>
+        <tr><td><strong>Security Class</strong></td><td><code>ECL</code></td><td>Hyperspace</td><td>Access ("key ring" of security points); 5 types: In Basket, RW, Shared (all users), EpicCare (clinical), Inpatient (hospital).</td></tr>
+        <tr><td><strong>Provider</strong></td><td><code>SER</code></td><td>Hyperspace</td><td>Clinical care/resources; <strong>SCAR</strong> (Scheduled, Credentials/doc, Authorizes orders, Referrals to/from).</td></tr>
+        <tr><td><strong>User / Template</strong></td><td><code>EMP</code></td><td>Hyperspace</td><td>User = 1 per person (ID/pw, default login dept, SER link, template link); Template = shared Role, Security Classes, User-Template Profile.</td></tr>
+      </tbody>
+    </table>
+    <table class="cheat-table">
+      <thead>
+        <tr>
+          <th>Text / Hyperspace Shortcut</th>
+          <th>Function</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>SHIFT + F7</code> (Text)</td><td>Exit a record from any screen (press twice to exit Profile menus &amp; compile).</td></tr>
+        <tr><td><code>HOME, F9</code> (Text)</td><td>Screen Fast Forward — searches downward for (S)creen #, (T)ext, or (I)tem #.</td></tr>
+        <tr><td><code>HOME, F8</code> (Text) / <code>CTRL + Click</code> (Hyperspace)</td><td>Display technical item address (Master File INI &amp; Item Number).</td></tr>
+        <tr><td><code>SHIFT + F5</code> (Text)</td><td>Display item help text and list of category/record options.</td></tr>
+        <tr><td><code>F1</code> / <code>F2</code> / <code>F3</code> (Text)</td><td><code>F1</code>: Delete entire line | <code>F2</code>: Delete to end of field | <code>F3</code>: Restore original field value.</td></tr>
+        <tr><td><code>opt</code> / <code>=</code> / <code>?</code> / <code>*</code> (Text Prompts)</td><td><code>opt</code>: Main menu | <code>=</code>: Last record | <code>?</code>: List all records | <code>*</code>: Create new / auto-ID / stop list.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer class="footer-legal">
+  This material contains confidential and copyrighted information of Epic Systems Corporation. Created for personal CLN251–252 certification study and exam readiness.
+</footer>
+
+<script>
+const RAW_QUESTIONS = [
+  {
+    "id": 1,
+    "module": "Module 2: Epic Data Structure",
+    "type": "mc",
+    "stem": "In Epic's Chronicles database management system, which component is analogous to a single drawer in a giant filing cabinet that stores all data about one type of entity (such as all patients or all users)?",
+    "options": [
+      "Record",
+      "Master File",
+      "Contact",
+      "Item"
+    ],
+    "answer": 1,
+    "rationale": "In the Chronicles filing cabinet analogy, Chronicles is the filing cabinet, each drawer is a Master File (identified by a 3-character INI like EPT or EMP), folders are Records, dated sheets are Contacts, questions are Items, and answers are Values."
+  },
+  {
+    "id": 2,
+    "module": "Module 2: Epic Data Structure",
+    "type": "matching",
+    "stem": "Match each Chronicles database component on the left to its exact definition or filing cabinet analogy on the right.",
+    "pairs": [
+      {
+        "left": "Master File (INI)",
+        "right": "Filing cabinet drawer storing all data about one type of thing"
+      },
+      {
+        "left": "Record",
+        "right": "File folder storing information about one specific entity with a unique ID"
+      },
+      {
+        "left": "Contact",
+        "right": "Date-specific snapshot of data within a record (e.g., an encounter)"
+      },
+      {
+        "left": "Item",
+        "right": "Discrete question prompt or standardized field within a record"
+      }
+    ],
+    "rationale": "Chronicles organizes data hierarchically: Master File (INI) -> Record (unique ID) -> Contact (date-specific snapshot) -> Item (discrete field) -> Value (data stored in the item)."
+  },
+  {
+    "id": 3,
+    "module": "Module 2: Epic Data Structure",
+    "type": "tf",
+    "stem": "True or False: Within the same Chronicles master file, two records can share the exact same record Name, but every record must have a unique record ID.",
+    "answer": true,
+    "rationale": "True. For example, if an organization employs two physicians named Jane Smith, two separate User (EMP) records are created with the same name, but each record is assigned a unique identification number (ID)."
+  },
+  {
+    "id": 4,
+    "module": "Module 2: Epic Data Structure",
+    "type": "mc",
+    "stem": "An administrator opens a patient's EPT record in Record Viewer and jumps to item 19450 (Problem List), which is a multiple-response item. What does line 0 of a multiple-response item display in Record Viewer?",
+    "options": [
+      "The primary or default value for the item",
+      "A count of how many total values are stored in that item",
+      "The date and timestamp of the most recent contact",
+      "The networked master file INI associated with the item"
+    ],
+    "answer": 1,
+    "rationale": "When viewing a multiple-response item in Record Viewer, line 0 displays the count of how many values are stored in the item, while lines 1 and beyond display the actual values."
+  },
+  {
+    "id": 5,
+    "module": "Module 2: Epic Data Structure",
+    "type": "multiselect",
+    "stem": "Which of the following master files contain DYNAMIC records that are created and continuously grown through end-user clinical or operational documentation? (Choose all that apply.)",
+    "options": [
+      "Patient (EPT)",
+      "Diagnosis (EDG)",
+      "Orders",
+      "Department (DEP)",
+      "In Basket Messages"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "rationale": "Dynamic records (such as Patient EPT, Notes, Orders, and In Basket Messages) are created and expanded as end users document patient care. Static records (such as Diagnosis EDG, Department DEP, Procedures, and Users EMP) are configured and maintained by builders."
+  },
+  {
+    "id": 6,
+    "module": "Module 2: Epic Data Structure",
+    "type": "mc",
+    "stem": "You are troubleshooting a user's default login department in Record Viewer. When you type 'Office Visit Sidebar' into the Jump To field, Record Viewer reports 'No matches found,' even though you know that item exists in the Profile (LPR) master file. Why did Jump To fail to find the item?",
+    "options": [
+      "Record Viewer only displays dynamic master files",
+      "The item has no value (is blank) in that record and 'Include Blanks' is cleared",
+      "You must enter the item number rather than text in the Jump To field",
+      "The record is locked because another builder has it open in Text"
+    ],
+    "answer": 1,
+    "rationale": "By default, 'Include Blanks' is cleared in Record Viewer so only populated items appear. If an item is blank in that contact, Jump To will say 'No matches found' unless you select 'Include Blanks' under Item Filters."
+  },
+  {
+    "id": 7,
+    "module": "Module 2: Epic Data Structure",
+    "type": "mc",
+    "stem": "Across all Chronicles master files, which item numbers are universally reserved for the Record ID and the Record Name, respectively?",
+    "options": [
+      "Item 1 (ID) and Item 2 (Name)",
+      "Item .1 (ID) and Item .2 (Name)",
+      "Item 0 (ID) and Item 1 (Name)",
+      "Item 100 (ID) and Item 200 (Name)"
+    ],
+    "answer": 1,
+    "rationale": "While most item numbers vary across master files, item .1 is always the Record ID and item .2 is always the Record Name across every Chronicles master file."
+  },
+  {
+    "id": 8,
+    "module": "Module 2: Epic Data Structure",
+    "type": "tf",
+    "stem": "True or False: You can use Record Viewer in Hyperspace to quickly edit values inside a static record without logging into Text.",
+    "answer": false,
+    "rationale": "False. Record Viewer provides a strictly read-only view of records in Chronicles; you cannot edit data in Record Viewer."
+  },
+  {
+    "id": 9,
+    "module": "Module 2: Epic Data Structure",
+    "type": "mc",
+    "stem": "Which statement accurately describes the relationship between Hyperspace, Hyperdrive, Chronicles, and Text?",
+    "options": [
+      "Hyperspace is the back-end database, while Chronicles is the web browser client",
+      "Hyperspace Web is presented to users via the Hyperdrive client, storing data in Chronicles; Text is a mouse-free back-end administrative interface to Chronicles",
+      "Text is used by clinicians for inpatient charting, while Hyperspace is used only by builders",
+      "Hyperdrive is a terminal emulator used to connect directly to Text menus"
+    ],
+    "answer": 1,
+    "rationale": "Hyperspace is Epic's front-end web application accessed on the Hyperdrive client. Chronicles is the database where all data lives. Text is a keyboard-only back-end interface used solely by administrators."
+  },
+  {
+    "id": 10,
+    "module": "Module 2: Epic Data Structure",
+    "type": "mc",
+    "stem": "In a patient's EPT record, items 1700 through 1712 store a contact person's name, street address, phone numbers, and relationship to the patient in a table format. What does Epic call this structure of interdependent items?",
+    "options": [
+      "Compiled Group",
+      "Related Group",
+      "Networked Tuple",
+      "Category Matrix"
+    ],
+    "answer": 1,
+    "rationale": "Items arranged in a table where values across columns further describe the same entity (such as emergency contact name, address, phone, and relationship) are called a Related Group."
+  },
+  {
+    "id": 11,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "mc",
+    "stem": "A report (LRP) is a collection of individual records from which master file that control what Chronicles data displays and how it is formatted?",
+    "options": [
+      "SmartTexts (ETX)",
+      "Print Groups (LPG)",
+      "Navigator Sections (LVN)",
+      "Profiles (LPR)"
+    ],
+    "answer": 1,
+    "rationale": "Each Report (LRP) record networks to one or more Print Group (LPG) records. Print groups determine what information pulls from Chronicles and how it formats on the screen."
+  },
+  {
+    "id": 12,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "mc",
+    "stem": "All pediatricians in your clinic share a sidebar report (LRP) and unanimously request that a Patient Registries print group be added beneath the Immunizations print group. No other users share this report. What is Epic's recommended best practice?",
+    "options": [
+      "Always duplicate the existing report first so the Foundation record remains untouched",
+      "Edit the existing report directly because everyone who uses that report wants the change",
+      "Create a brand-new print group and attach it to the System Definitions profile",
+      "Create a copy of the report and link it at the Service Area profile level"
+    ],
+    "answer": 1,
+    "rationale": "Whenever all users impacted by a shared record need (or are not negatively impacted by) a change, you should edit the existing record. Fewer net new records reduce long-term build maintenance. Only duplicate when a subset of users needs a different setup."
+  },
+  {
+    "id": 13,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "mc",
+    "stem": "While reviewing a patient's SnapShot tab in Hyperspace, an analyst sees a helpful print group displaying active care gaps and wants to find its record ID so they can reuse it in another report. Which tool should they open?",
+    "options": [
+      "About Hyperspace",
+      "Session Information Report -> Show Report and Print Group IDs",
+      "Build Comparison Tool",
+      "Category List Maintenance"
+    ],
+    "answer": 1,
+    "rationale": "Opening the Session Information Report and clicking 'Show Report and Print Group IDs' enables Report Assistance, displaying the exact record names and IDs of reports and print groups in Hyperspace."
+  },
+  {
+    "id": 14,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "matching",
+    "stem": "Match each Text navigation keystroke or command on the left to its exact behavior on the right.",
+    "pairs": [
+      {
+        "left": "SHIFT + F7",
+        "right": "Exits a record from any screen"
+      },
+      {
+        "left": "HOME, F9",
+        "right": "Screen Fast Forward (searches downward for screen #, text, or item #)"
+      },
+      {
+        "left": "HOME, F8",
+        "right": "Displays technical item info (INI, record ID, and item number)"
+      },
+      {
+        "left": "SHIFT + F5",
+        "right": "Opens item help text and list of valid category/record choices"
+      }
+    ],
+    "rationale": "SHIFT+F7 exits a record; HOME, F9 runs Screen Fast Forward downward; HOME, F8 reveals INI/item address; SHIFT+F5 opens item help text."
+  },
+  {
+    "id": 15,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "mc",
+    "stem": "You are editing a multiple-response item in Text (such as Report Print Groups or Diagnosis Synonyms) and need to delete just the text to the right of your cursor without wiping out the entire line. Which key should you press?",
+    "options": [
+      "F1",
+      "F2",
+      "F3",
+      "TAB"
+    ],
+    "answer": 1,
+    "rationale": "In Text, F2 erases everything from the cursor to the end of the line/field. F1 deletes the entire line of text, and F3 restores the field to its value when the cursor entered it."
+  },
+  {
+    "id": 16,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "tf",
+    "stem": "True or False: When linking or searching for a record in Text, entering both the record Name and record ID together (e.g., 'TRNCLN Pediatric Sidebar Report 984003') is the fastest way to guarantee an exact match.",
+    "answer": false,
+    "rationale": "False! In Text, you must enter EITHER the record Name OR the record ID\u2014never both at once. Entering both causes Text to treat the entire string as a single search phrase and fail to find a match."
+  },
+  {
+    "id": 17,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "sequence",
+    "stem": "Place the 5 steps for modifying an existing report in their proper logical order from start to finish.",
+    "steps": [
+      "Determine how the report needs to change (what data is missing or unneeded) and whether all users want it",
+      "Identify the existing Report (LRP) record name and ID using Session Information Report",
+      "Identify existing Print Group (LPG) records (or build new ones if none exist) to add or remove",
+      "Edit the Report (LRP) record in Text and exit completely with SHIFT + F7",
+      "Confirm the report is linked to the appropriate Profile (LPR) and refresh/test in Hyperspace"
+    ],
+    "rationale": "The 5-step report modification workflow is: (1) Determine needed changes & scope, (2) Identify the LRP record, (3) Identify/create LPG records, (4) Edit the LRP in Text, and (5) Confirm Profile linkage and test."
+  },
+  {
+    "id": 18,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "mc",
+    "stem": "You are inside a record in Text and type 'opt' at an item field hoping to return to the Clinical Administration main menu. What actually happens?",
+    "options": [
+      "You are immediately taken back to the Clinical Administration main menu",
+      "Text saves your record and opens the Options submenu",
+      "It does NOT return you to the main menu and may overwrite or alter the field's value",
+      "Text launches Screen Fast Forward"
+    ],
+    "answer": 2,
+    "rationale": "Typing 'opt' only returns you to the initial menu when entered at a menu prompt or master file prompt. When your cursor is inside a record's item field, 'opt' does not work and can accidentally modify/delete the existing value."
+  },
+  {
+    "id": 19,
+    "module": "Module 3: Reports & Text Navigation",
+    "type": "mc",
+    "stem": "On the first screen of a Report (LRP) record in Text, what does the 'Report type' multiple-response item control?",
+    "options": [
+      "Whether the report is dynamic or static in Chronicles",
+      "How and where in Epic the report can be used (e.g., Patient Summary, Patient Snapshot)",
+      "Which security classes have permission to print the report",
+      "The font size and stylesheet applied to Rich Text print groups"
+    ],
+    "answer": 1,
+    "rationale": "The Report type item determines how and where in Epic a report can be used (for example, Patient Summary [3], Patient Snapshot [10], or Inpatient Summary Report [21]). Giving a report multiple report types allows it to appear in multiple activities."
+  },
+  {
+    "id": 20,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "sequence",
+    "stem": "Order the 6 levels of Epic's Profile (LPR) hierarchy from MOST SPECIFIC (searched first at login) to MOST GENERAL (searched last).",
+    "steps": [
+      "User / User Template (EMP)",
+      "EpicCare Security Class (ECL)",
+      "Department (DEP)",
+      "Revenue Location (EAF)",
+      "Service Area (EAF)",
+      "EMR System Definitions (LSD)"
+    ],
+    "rationale": "At login, Epic searches for profile values from specific to general: (1) User/User Template -> (2) EpicCare Security Class -> (3) Department -> (4) Revenue Location -> (5) Service Area -> (6) EMR System Definitions."
+  },
+  {
+    "id": 21,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "In the Session Information Report, a user's Compiled Profile displays as: COMPILED;;984004;984003;30400000;;1. What do the two consecutive semicolons (;;) between 'COMPILED' and '984004', and between '30400000' and '1', signify?",
+    "options": [
+      "Syntax errors in the profile compilation script",
+      "Those levels of the profile hierarchy (User Template and Service Area) have no linked profile record",
+      "Multiple-response items at those levels were merged together",
+      "Dynamic profile overrides are currently active for those levels"
+    ],
+    "answer": 1,
+    "rationale": "A compiled profile name lists the LPR IDs from most specific (User Template) to most general (System Definitions) separated by semicolons. Consecutive semicolons (;;) indicate a hierarchy level with no profile attached (here, User Template and Service Area are blank)."
+  },
+  {
+    "id": 22,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "A clinic's Department-level profile lists 8 reports in the 'Available appointment reports' multiple-response item. An analyst adds 1 new report to the 'Available appointment reports' item in the Pediatricians' EpicCare Security Class profile. How many reports will pediatricians see in that list when they next log in?",
+    "options": [
+      "9 reports (the 8 from the department profile plus the 1 from the security class profile)",
+      "1 report (only the report listed in the more specific EpicCare Security Class profile)",
+      "8 reports (department profiles always override security class profiles)",
+      "0 reports until the System Definitions profile is also updated"
+    ],
+    "answer": 1,
+    "rationale": "Multiple-response items (and related groups) in profiles are ALL-OR-NOTHING. Epic does NOT combine values across hierarchy levels; it takes the value(s) from the most specific profile that has that item populated, overriding the entire list from more general levels."
+  },
+  {
+    "id": 23,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "Pharmacists, pharmacy techs, and pharmacy managers all log into the same Outpatient Pharmacy department, so they share the same Department, Revenue Location, Service Area, and System Definitions profiles. Only pharmacy managers need a different set of Chart Review tabs. At which profile level should you configure these tabs?",
+    "options": [
+      "Department (DEP)",
+      "EpicCare Security Class (ECL)",
+      "Revenue Location (EAF)",
+      "EMR System Definitions (LSD)"
+    ],
+    "answer": 1,
+    "rationale": "Because all three groups share the same login department (and everything broader in the facility structure), the most general level that isolates pharmacy managers based on their job duties/access is their EpicCare Security Class (ECL) profile."
+  },
+  {
+    "id": 24,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "A clinician logs in and none of the six profiles in their compiled profile hierarchy have any values populated for 'Chart Review Tabs'. Yet when the clinician opens a patient's chart, six standard Chart Review tabs appear. Where are those tabs coming from?",
+    "options": [
+      "The clinician's Role (E2R) record",
+      "The EMR System Definitions (LSD) record itself (backup settings)",
+      "The Facility (EAF ID=1) record",
+      "The clinician's Provider (SER) record"
+    ],
+    "answer": 1,
+    "rationale": "When an item is blank across all six profile (LPR) hierarchy levels\u2014including the profile linked to EMR System Definitions\u2014Epic falls back to default/backup settings configured directly inside the EMR System Definitions (LSD) record itself."
+  },
+  {
+    "id": 25,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "tf",
+    "stem": "True or False: You can link a global Profile (LPR) record directly to the Facility (EAF ID=1) record so that it applies to your entire organization.",
+    "answer": false,
+    "rationale": "False! You cannot link a profile (LPR) to the Facility (EAF ID=1) record. The broadest profile in the hierarchy is linked to EMR System Definitions (LSD)."
+  },
+  {
+    "id": 26,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "After modifying Note Speed Buttons in a Profile (LPR) record in Text, you press SHIFT + F7 once to return to the Profile's Related Groups menu, and then test in Hyperspace\u2014but the new buttons do not appear. Why?",
+    "options": [
+      "Profile changes require restarting the Chronicles server",
+      "You did not completely exit the Profile record back to the 'Profile:' prompt, so the background profile compile did not run",
+      "Note Speed Buttons are controlled by Security Classes (ECL), not Profiles",
+      "The clinician must clear their Hyperdrive browser cache before profile changes apply"
+    ],
+    "answer": 1,
+    "rationale": "Profiles only compile and push changes to Hyperspace when you completely exit the record back to the 'Profile:' prompt (requiring SHIFT + F7 twice when inside a submenu screen)."
+  },
+  {
+    "id": 27,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "matching",
+    "stem": "Match each Facility Structure entity on the left to its accurate description in Epic.",
+    "pairs": [
+      {
+        "left": "Facility (EAF ID=1)",
+        "right": "Represents the entire enterprise or organization; only one record exists"
+      },
+      {
+        "left": "Service Area (EAF)",
+        "right": "Represents accounts receivable / billing entities; sites sharing one bill share this"
+      },
+      {
+        "left": "Revenue Location (EAF)",
+        "right": "Represents a hospital, freestanding clinic building, or group of departments"
+      },
+      {
+        "left": "Department (DEP)",
+        "right": "Unit or clinic where care is delivered; belongs to one location and cannot be reused"
+      }
+    ],
+    "rationale": "Facility (EAF ID=1) = entire organization; Service Area (EAF) = billing/A/R entity; Revenue Location (EAF) = hospital/clinic building; Department (DEP) = care delivery unit tied to a single revenue location."
+  },
+  {
+    "id": 28,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "You are on screen 25 of 'All Screens' inside a Profile record in Text and use Screen Fast Forward (HOME, F9) to search for text 'Height Validation', which actually lives on screen 8. What happens?",
+    "options": [
+      "Text wraps around from the bottom of the record to screen 8",
+      "Text searches downward, finds no match, and exits back to the Profile menu",
+      "Text highlights the closest alphabetical match on screen 25",
+      "Text opens the Item Editor for Height Validation"
+    ],
+    "answer": 1,
+    "rationale": "Screen Fast Forward (HOME, F9) only searches DOWNWARD from your current screen. If the target screen is above your current position, it finds no match and exits back to the record's menu (or prompt)."
+  },
+  {
+    "id": 29,
+    "module": "Module 4: Profiles & Facility Structure",
+    "type": "mc",
+    "stem": "Which method describes configuring general settings at the broadest level of the profile hierarchy (EMR System Definitions) and overriding only individual exceptions at more specific levels?",
+    "options": [
+      "Dynamic Profile Overriding",
+      "Rule of Specificity (Building by Exception)",
+      "Permissive Inheritance",
+      "Cascade Compilation"
+    ],
+    "answer": 1,
+    "rationale": "The Rule of Specificity (also called building by exception) means placing common settings at the broadest level and overriding specific exceptions at narrower levels, minimizing duplicate build and maintenance."
+  },
+  {
+    "id": 30,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "multiselect",
+    "stem": "Which of the following elements of a patient's workspace can be controlled by a Workflow Engine Rule (LOR)? (Choose all that apply \u2014 remember MANSS.)",
+    "options": [
+      "The Storyboard report on the left of the patient workspace",
+      "The Startup Activity tabs that open immediately upon logging into Hyperspace",
+      "The activity tabs across the top of the patient workspace and which navigators appear in them",
+      "The activities available in the More menu inside a patient's chart",
+      "The activity tabs in the Sidebar and whether the sidebar starts expanded"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "rationale": "Workflow Engine rules configure the patient workspace (MANSS: More menu, Activity tabs, Navigators, Sidebar tabs/expansion, and Storyboard). Startup activities upon login are controlled by the user's Role (E2R), not a Workflow Engine rule."
+  },
+  {
+    "id": 31,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "mc",
+    "stem": "A pediatrician has a Workflow Engine rule linked to their EpicCare Security Class profile, another linked to their Department profile, and a third linked to their EMR System Definitions profile. When the pediatrician opens a patient chart, the encounter does NOT match any conditions in the Security Class Workflow Engine rule. What does the system do next?",
+    "options": [
+      "It searches down the profile hierarchy and evaluates the Department Workflow Engine rule",
+      "It evaluates all three Workflow Engine rules simultaneously and combines their directives",
+      "It does NOT search down the profile hierarchy for another Workflow Engine rule; only the most specific rule in the compiled profile is used",
+      "It blocks the user from opening the patient's chart with a workspace error"
+    ],
+    "answer": 2,
+    "rationale": "Only the single Workflow Engine rule linked at the most specific level of the user's compiled profile is evaluated. Even if the encounter fails to match any condition in that rule, Epic NEVER looks down the profile hierarchy for other Workflow Engine rules."
+  },
+  {
+    "id": 32,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "mc",
+    "stem": "Examine the following Workflow Engine rule snippet:\n\nIF PAT_ENC_TYPE\n  EQUALS AMB OR TEL\n    IF APPOINTMENT_VISIT_TYPE\n      EQUALS WELL CHILD OR ANNUAL PHYSICAL\n        DIRECTIVES:\n        CLINICAL WORKSPACE: activity tabs extended with MR_MNU_AWV\n\nWhich logical operators connect (1) 'AMB' and 'TEL' on the same case line, and (2) the outer IF statement and the nested (indented) IF statement?",
+    "options": [
+      "(1) AND logic; (2) OR logic",
+      "(1) OR logic; (2) AND logic",
+      "(1) AND logic; (2) AND logic",
+      "(1) OR logic; (2) OR logic"
+    ],
+    "answer": 1,
+    "rationale": "Multiple values listed on the same Case line are always connected by OR logic (AMB OR TEL). Nested (indented) Condition statements are connected by AND logic (encounter type is AMB/TEL AND visit type is Well Child/Annual Physical)."
+  },
+  {
+    "id": 33,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "mc",
+    "stem": "In a Workflow Engine rule, a condition statement evaluates as TRUE and executes its Directive. The 'Continue afterwards' checkbox on that Directives line is NOT selected. What happens if there are additional condition statements further down in the rule?",
+    "options": [
+      "The system evaluates the remaining conditions and merges any matching directives",
+      "The system executes the directive and immediately stops evaluating the rule",
+      "The system jumps to the next subrule automatically",
+      "The system prompts the end user to choose which directive to apply"
+    ],
+    "answer": 1,
+    "rationale": "By default, once a Workflow Engine rule matches condition statements and executes a directive, it stops evaluating. Only when 'Continue afterwards' is checked will the system keep evaluating subsequent cases/conditions."
+  },
+  {
+    "id": 34,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "matching",
+    "stem": "Match each Workflow Engine Rule (LOR) component on the left to its functional role on the right.",
+    "pairs": [
+      {
+        "left": "Condition (IF)",
+        "right": "Specifies the single Property (LRC) being evaluated (e.g., Patient Age)"
+      },
+      {
+        "left": "Case",
+        "right": "Contains one Operator (e.g., equals, less than, default) and one or more Values"
+      },
+      {
+        "left": "Clinical Workspace Directive",
+        "right": "Arranges tabs, navigators, Storyboard, and sidebar tools when conditions are true"
+      },
+      {
+        "left": "Go To Directive",
+        "right": "Directs evaluation to the top of another reusable Workflow Engine subrule (LOR)"
+      }
+    ],
+    "rationale": "Condition = IF + Property; Case = Operator + Value(s); Clinical Workspace Directive = sets workspace tools; Go To Directive = points to a reusable subrule."
+  },
+  {
+    "id": 35,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "mc",
+    "stem": "You need to update an active Workflow Engine Rule (LOR) in Hyperspace. What is the required workflow to modify and publish the update?",
+    "options": [
+      "Edit the active contact directly and click Save",
+      "Create a new (inactive) contact, make your edits, and click Activate (which compiles and saves)",
+      "Open the Workflow Engine Rule in Text and press SHIFT + F7",
+      "Duplicate the rule in Record Viewer and link it to the user's Role"
+    ],
+    "answer": 1,
+    "rationale": "Active contacts of a Workflow Engine rule should not be edited directly. You create a new (initially inactive) contact, edit it, and click Activate\u2014which validates/compiles, saves, and activates the new contact while deactivating the previous one."
+  },
+  {
+    "id": 36,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "mc",
+    "stem": "A clinician opens an outpatient chart and sees an unexpected navigator. You open the Session Information Report from within that patient's chart to trace exactly which Workflow Engine rule conditions evaluated as true. Which link should you click?",
+    "options": [
+      "Profile Compilation -> Compiled Profile",
+      "Patient Encounter Workspaces -> expand CSN chevron -> Workflow Engine Rule Explanation",
+      "Template Linking Information -> Subtemplate Details",
+      "About Hyperspace -> Activity Descriptor"
+    ],
+    "answer": 1,
+    "rationale": "Inside a patient's chart, Session Information Report displays 'Patient Encounter Workspaces'. Expanding the Patient CSN and clicking 'Workflow Engine Rule Explanation' opens the 'How Results Were Calculated' report showing every true/false condition."
+  },
+  {
+    "id": 37,
+    "module": "Module 5: Workflow Engine Rules",
+    "type": "tf",
+    "stem": "True or False: Using a 'Go To' directive to point multiple Workflow Engine rules to a smaller, shared subrule helps reduce rule size and simplifies long-term maintenance.",
+    "answer": true,
+    "rationale": "True. Subrules allow high-level rules to 'triage' encounters into reusable, context-specific subrules so builders do not have to duplicate identical workspace directives across many large rules."
+  },
+  {
+    "id": 38,
+    "module": "Module 6: Navigators",
+    "type": "mc",
+    "stem": "To build a complete navigator in Epic, which master file(s) do you work in?",
+    "options": [
+      "Three separate master files: Template (TMP), Topic (TPC), and Section (SEC)",
+      "A single master file: Navigator (LVN), which contains Template, Topic, and Section record types",
+      "Two master files: Workflow Engine Rule (LOR) and Report (LRP)",
+      "Profile (LPR) for templates and SmartForm (LQF) for sections"
+    ],
+    "answer": 1,
+    "rationale": "Templates (T_), Topics (TOPIC_), and Sections (SEC_) are all record types within a SINGLE master file: Navigator (LVN)."
+  },
+  {
+    "id": 39,
+    "module": "Module 6: Navigators",
+    "type": "sequence",
+    "stem": "Arrange the Navigator (LVN) hierarchy from the top-level container linked to a Workflow Engine Rule down to the individual clinical documentation blocks.",
+    "steps": [
+      "Workflow Engine Rule (LOR)",
+      "Navigator Template (LVN - Type: Template)",
+      "Navigator Topic (LVN - Type: Topic)",
+      "Navigator Section (LVN - Type: Section)"
+    ],
+    "rationale": "A Workflow Engine Rule (LOR) links to a Navigator Template (LVN), which contains one or more Navigator Topics (LVN), which in turn contain Navigator Sections (LVN)."
+  },
+  {
+    "id": 40,
+    "module": "Module 6: Navigators",
+    "type": "mc",
+    "stem": "When configuring a Navigator Topic (LVN) in the Navigator Template Editor, how is the 'Caption' field typically used in ambulatory vs. inpatient settings?",
+    "options": [
+      "It sets the XML string identifier and must never contain spaces",
+      "It sets the user-friendly display text in the table of contents for inpatient navigators, and is typically left blank for ambulatory navigators",
+      "It defines the security point required to view the topic",
+      "It determines the order in which sections print on the After Visit Summary"
+    ],
+    "answer": 1,
+    "rationale": "The Caption field on a Navigator Topic defines the case-sensitive display text shown in the table of contents for inpatient navigators, whereas it is typically left blank for ambulatory navigators."
+  },
+  {
+    "id": 41,
+    "module": "Module 6: Navigators",
+    "type": "mc",
+    "stem": "What is a Navigator 'Descriptor' and why do builders often match a navigator's record name (using underscores) to its descriptor?",
+    "options": [
+      "It is the patient-facing title of the activity tab; matching them prevents spellcheck errors",
+      "It is the string identifier used in XML workspace code that cannot contain spaces; matching them eliminates confusion about which identifier to reference",
+      "It is the numeric ID assigned by Chronicles; matching them speeds up Record Viewer",
+      "It is the tooltip shown when hovering over a navigator section"
+    ],
+    "answer": 1,
+    "rationale": "A descriptor is the string identifier referenced directly in XML workspace code and cannot contain spaces. Naming LVN records with underscores to match the descriptor ensures builders don't have to worry about when to use the name versus the descriptor."
+  },
+  {
+    "id": 42,
+    "module": "Module 6: Navigators",
+    "type": "tf",
+    "stem": "True or False: Turning on 'Show Report and Print Group IDs' in the Session Information Report also reveals Navigator template, topic, and section record names when you refresh a navigator in Hyperspace.",
+    "answer": true,
+    "rationale": "True. Enabling Report Assistance in the Session Information Report (or pressing CTRL+ALT+SHIFT+F12 then F10) turns on Navigator Assistance, revealing the LVN template, topic, and section names."
+  },
+  {
+    "id": 43,
+    "module": "Module 7: Roles",
+    "type": "mc",
+    "stem": "A newly hired front-desk scheduler enters their valid User ID and password at the Hyperspace login screen, but immediately receives an error preventing them from completing login. Their User (EMP) record is Active and linked to a User Template, which has Security Classes assigned\u2014but the Role field is blank. Why can't they log in?",
+    "options": [
+      "Schedulers require a Provider (SER) record before logging in",
+      "Every user MUST have a Role (E2R) record assigned in order to log in to Hyperspace",
+      "Front-desk schedulers must log in through Text instead of Hyperspace",
+      "Their Compiled Profile has fewer than three hierarchy levels populated"
+    ],
+    "answer": 1,
+    "rationale": "Every clinical and non-clinical user MUST have a Role (E2R) record assigned to log in to Hyperspace. Without a role record, login fails with an error immediately after entering credentials."
+  },
+  {
+    "id": 44,
+    "module": "Module 7: Roles",
+    "type": "mc",
+    "stem": "A clinic wants its physicians to have 4 startup activities (Dashboard, Schedule, Patient Lists, and In Basket) plus the ability to have up to 3 patient charts open at the exact same time. What value should be entered in the 'Maximum allowed workspaces' field of their Role (E2R) record?",
+    "options": [
+      "7",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "rationale": "All startup activities combined count as ONE (1) single workspace! Therefore, 1 workspace (all 4 startup activities) + 3 open patient charts = 4 maximum allowed workspaces (which is within Hyperspace's hard-coded ceiling of 5)."
+  },
+  {
+    "id": 45,
+    "module": "Module 7: Roles",
+    "type": "tf",
+    "stem": "True or False: By setting 'Maximum allowed workspaces' to 8 in an executive physician's Role (E2R) record, you can allow them to open up to 7 patient charts simultaneously alongside their startup activities.",
+    "answer": false,
+    "rationale": "False. Hyperspace enforces a hard-coded maximum ceiling of 5 total workspaces (1 startup workspace + up to 4 patient/build workspaces). A Role record can lower the limit below 5, but can never raise it above 5."
+  },
+  {
+    "id": 46,
+    "module": "Module 7: Roles",
+    "type": "multiselect",
+    "stem": "Which of the following settings are controlled by a user's Role (E2R) record? (Choose all that apply.)",
+    "options": [
+      "Auto-start (startup) activities and their left-to-right tab order",
+      "Maximum number of open workspaces",
+      "Whether to suggest the last login department instead of the user's default login department",
+      "Customizations to the Epic button menu and Hyperspace toolbar (E2U)",
+      "Which Chart Review tabs display inside a patient's chart"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rationale": "Role (E2R) records control four key areas: (1) Maximum number of workspaces, (2) Use last login department, (3) Startup activities (E2N), and (4) Toolbars and menus (E2U). Chart Review tabs are controlled by Profiles (LPR)."
+  },
+  {
+    "id": 47,
+    "module": "Module 7: Roles",
+    "type": "mc",
+    "stem": "Float nurses work in different clinics on different days of the week and want Hyperspace to remember and suggest whichever department they logged into during their previous shift rather than reverting to a single static default department. Which setting satisfies this need?",
+    "options": [
+      "Set 'Use last login department?' to Yes in their Role (E2R) record",
+      "Leave Default Login Department blank in their Provider (SER) record",
+      "Create a Workflow Engine Rule (LOR) that checks day of the week",
+      "Link all clinic departments to their EpicCare Security Class (ECL)"
+    ],
+    "answer": 0,
+    "rationale": "Setting 'Use last login department?' in the Role (E2R) record overrides the default login department on the user record so Hyperspace suggests the last department the user selected."
+  },
+  {
+    "id": 48,
+    "module": "Module 7: Roles",
+    "type": "mc",
+    "stem": "You have the In Basket startup activity open in Hyperspace and want to find its activity (E2N) descriptor (such as 'IB_MAIN') so you can remove it from a Role's Auto-start activities table. Which troubleshooting tool shows the current running activity's descriptor?",
+    "options": [
+      "Epic > Help > About Hyperspace",
+      "Record Viewer -> Jump To .2",
+      "Category List Maintenance",
+      "Provider Admin -> Demographics"
+    ],
+    "answer": 0,
+    "rationale": "Going to Epic > Help > About Hyperspace displays technical details for the current session, including the descriptor of the currently active E2N activity (e.g., IB_MAIN), software version, and workstation ID."
+  },
+  {
+    "id": 49,
+    "module": "Module 8: Security Classes",
+    "type": "matching",
+    "stem": "Match each Security Class (ECL) type on the left to the user population that requires it on the right.",
+    "pairs": [
+      {
+        "left": "In Basket",
+        "right": "ALL users (for message-based task management)"
+      },
+      {
+        "left": "Shared",
+        "right": "ALL users (for cross-application tools like finding providers or SmartTexts)"
+      },
+      {
+        "left": "EpicCare (Ambulatory)",
+        "right": "Clinical users providing patient care (universal clinical tools)"
+      },
+      {
+        "left": "Inpatient (EpicCare Inpatient)",
+        "right": "Clinicians and staff working in a hospital / inpatient setting"
+      }
+    ],
+    "rationale": "All Epic users need In Basket, Reporting Workbench, and Shared security classes. Only clinical users need EpicCare, and only hospital/inpatient staff need Inpatient."
+  },
+  {
+    "id": 50,
+    "module": "Module 8: Security Classes",
+    "type": "mc",
+    "stem": "In Epic's security model, what is the difference between a Security Point and a Security Class (ECL)?",
+    "options": [
+      "A Security Class is a single key to one button; a Security Point is a collection of classes assigned to a department",
+      "A Security Point is an individual 'key' granting access to a discrete piece of functionality; a Security Class is a 'key ring' grouping points of a single security type",
+      "Security Points are built in Text; Security Classes are dynamic records created when a user logs in",
+      "Security Classes control layout of Hyperspace; Security Points control Chart Review tabs"
+    ],
+    "answer": 1,
+    "rationale": "Security points are individual 'keys' to discrete functions (e.g., EpicCare 42 for editing allergies). Security classes (ECL) are 'key rings' bundling points of one security type to assign efficiently to groups of users."
+  },
+  {
+    "id": 51,
+    "module": "Module 8: Security Classes",
+    "type": "mc",
+    "stem": "Dr. Vikram opens a patient's Rooming navigator and discovers that the Allergies section is read-only\u2014he cannot add or edit allergies. Other pediatricians with his same job role report the exact same issue. What is the most efficient fix?",
+    "options": [
+      "Add the Allergy security point directly to Dr. Vikram's individual User (EMP) record",
+      "Toggle the Allergy security point to Active in the pediatricians' shared EpicCare Security Class (ECL)",
+      "Add the Allergies section to the pediatricians' Department-level Profile (LPR)",
+      "Update Dr. Vikram's Provider (SER) record to set Meds Authorizing Provider to Yes"
+    ],
+    "answer": 1,
+    "rationale": "Because all pediatricians share the same EpicCare Security Class (ECL) and need this clinical functionality, activating the Allergy security point inside that shared EpicCare Security Class grants access to the entire group at once."
+  },
+  {
+    "id": 52,
+    "module": "Module 8: Security Classes",
+    "type": "mc",
+    "stem": "Which type of Security Class (ECL) record is the ONLY type that includes a 'Default Profile for Epic Users' field where a Profile (LPR) record can be linked?",
+    "options": [
+      "Shared",
+      "In Basket",
+      "EpicCare (EpicCare Ambulatory)",
+      "Reporting Workbench"
+    ],
+    "answer": 2,
+    "rationale": "Only EpicCare (EpicCare Ambulatory) security class records have the 'Default Profile for Epic Users' field on their Additional Details tab. Other security class types cannot link to a profile."
+  },
+  {
+    "id": 53,
+    "module": "Module 8: Security Classes",
+    "type": "tf",
+    "stem": "True or False: A user can be assigned three different EpicCare (Ambulatory) security classes at the same time so that their security points combine together.",
+    "answer": false,
+    "rationale": "False. Across all security types, only ONE security class per security type can affect a user at a given time."
+  },
+  {
+    "id": 54,
+    "module": "Module 8: Security Classes",
+    "type": "mc",
+    "stem": "Most clinical security points in Epic are 'permissive.' What does it mean for a security point to be permissive rather than restrictive?",
+    "options": [
+      "Having the security point active grants you access to that functionality; lacking it denies access",
+      "Having the security point active removes your access to that functionality",
+      "The user is permitted to override the security point on a per-patient basis",
+      "The security point automatically grants access to all lower-numbered points in that class"
+    ],
+    "answer": 0,
+    "rationale": "Permissive security points grant access when active (like a key unlocking a door). Restrictive security points (used in select non-clinical/Home Health contexts) take access away when present."
+  },
+  {
+    "id": 55,
+    "module": "Module 9: Providers & Users",
+    "type": "multiselect",
+    "stem": "According to the S.C.A.R. criteria, a person or resource requires a Provider (SER) record if at least ONE of which four conditions is true? (Choose all four.)",
+    "options": [
+      "Scheduled with patients (person or resource)",
+      "Completes clinical documentation or has clinical credentials displayed",
+      "Authorizes orders",
+      "Refers patients to or receives referrals from your organization",
+      "Logs into Hyperspace to run Reporting Workbench reports"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rationale": "S.C.A.R. stands for: Scheduled with patients, Completes clinical documentation/credentials, Authorizes orders, and Referrals to/from. Simply logging in to run reports requires a User (EMP) record, not a Provider (SER) record."
+  },
+  {
+    "id": 56,
+    "module": "Module 9: Providers & Users",
+    "type": "mc",
+    "stem": "Your health system is opening a brand-new Cardiology clinic and hires 25 new attending cardiologists. All 25 cardiologists have identical job duties, clinical security needs, and Hyperspace layout requirements, and all 25 will be scheduled with patients and write clinical notes. How many User (EMP), User Template (EMP), and Provider (SER) records do you need to create?",
+    "options": [
+      "25 User records, 25 User Templates, and 25 Provider records",
+      "25 User records, 1 User Template, and 25 Provider records",
+      "1 User record, 25 User Templates, and 25 Provider records",
+      "25 User records, 1 User Template, and 1 Provider record"
+    ],
+    "answer": 1,
+    "rationale": "Each individual person needs their own User (EMP) record (25) to log in and their own Provider (SER) record (25) to be scheduled and document care, while all 25 can share a single User Template (EMP) record (1) for their common role, security classes, and profile."
+  },
+  {
+    "id": 57,
+    "module": "Module 9: Providers & Users",
+    "type": "matching",
+    "stem": "Determine which records are required for each person or asset below by matching them to the correct User (EMP) / Provider (SER) combination.",
+    "pairs": [
+      {
+        "left": "Employed Family Medicine Physician",
+        "right": "Both User (EMP) and Provider (SER) records"
+      },
+      {
+        "left": "Front-Desk Appointment Scheduler (non-clinical)",
+        "right": "User (EMP) record only"
+      },
+      {
+        "left": "External Referring Cardiologist (never logs into your Epic)",
+        "right": "Provider (SER) record only"
+      },
+      {
+        "left": "Hospital Open MRI Machine (scheduled resource)",
+        "right": "Provider (SER) record only"
+      }
+    ],
+    "rationale": "Employed clinicians need both EMP (to log in) and SER (to provide/document care). Schedulers only log in (EMP only). External referring physicians and scheduled equipment like MRI machines do not log in, so they need SER records only."
+  },
+  {
+    "id": 58,
+    "module": "Module 9: Providers & Users",
+    "type": "mc",
+    "stem": "In a Provider (SER) record, an analyst sets 'Meds Authorizing Provider' and 'Procs Authorizing Provider' to Yes for a newly graduated attending physician, but does NOT update their security classes. What can this physician now do in Hyperspace?",
+    "options": [
+      "They can now open Order Entry and sign medication and procedure orders",
+      "Their name can now be selected as the authorizing provider on an order, but actual access to Order Entry and signing orders is still controlled by Security Classes (ECL)",
+      "They can now log into Hyperspace without needing a User (EMP) record",
+      "They are automatically added to every clinic's appointment schedule"
+    ],
+    "answer": 1,
+    "rationale": "Setting Meds/Procs Authorizing Provider to Yes in the SER record only allows the provider's name to be listed as the legally responsible authorizing provider on an order. Access to open Order Entry and sign orders is controlled by Security (ECL)."
+  },
+  {
+    "id": 59,
+    "module": "Module 9: Providers & Users",
+    "type": "mc",
+    "stem": "Why is the 'Default Login Department' configured in individual User (EMP) records rather than inside a shared User Template (EMP) record?",
+    "options": [
+      "Chronicles does not allow Department (DEP) records to network to templates",
+      "Users sharing the same job template frequently work in different home departments, so default login department is individual-specific",
+      "Default login department is actually controlled by the Provider (SER) record's Scheduling Departments table",
+      "Setting a default login department in a template prevents users from ever changing departments at login"
+    ],
+    "answer": 1,
+    "rationale": "User templates store shared settings for a job role (Role, Security Classes, User-Template Profile). Because individuals in the same role often work in different departments, Default Login Department (along with ID, Password, and Provider link) lives on the individual User (EMP) record."
+  },
+  {
+    "id": 60,
+    "module": "Module 9: Providers & Users",
+    "type": "mc",
+    "stem": "A physician leaves your organization permanently. What is Epic's required best practice for handling their User (EMP) record?",
+    "options": [
+      "Delete the User (EMP) record in Text so the ID can be reused for a new hire",
+      "Change their User Status to 'Inactive' and never delete the record, preserving historical data integrity",
+      "Unlink their User Template and leave their status Active with an expired password",
+      "Merge their User (EMP) record into their supervisor's User record"
+    ],
+    "answer": 1,
+    "rationale": "Never delete user records when staff leave your organization. Marking their Status as 'Inactive' prevents login while preserving historical audit trails and clinical documentation integrity."
+  },
+  {
+    "id": 61,
+    "module": "Module 10: Data Types & Category Lists",
+    "type": "multiselect",
+    "stem": "Which two pieces of information form an item's 'address' and are required to look up a list in the Category List Maintenance (Editor) activity? (Choose two.)",
+    "options": [
+      "The INI of the master file where the item is located",
+      "The Item Number of the field",
+      "The Text screen number where the item appears",
+      "The first category value's abbreviation"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "rationale": "An item's address consists of the master file INI and the item number (for example, EPT 140 for Marital Status). Both are required to open a list in Category List Maintenance."
+  },
+  {
+    "id": 62,
+    "module": "Module 10: Data Types & Category Lists",
+    "type": "matching",
+    "stem": "Match each type of Category List on the left to its Category List Maintenance indicator and customization rules on the right.",
+    "pairs": [
+      {
+        "left": "System Category List",
+        "right": "'Release Range: All Categories' \u2014 completely controlled by Epic and read-only"
+      },
+      {
+        "left": "Extendible Category List",
+        "right": "'Release Range: Up to ##' \u2014 Epic values are read-only; customers can add IDs above ##"
+      },
+      {
+        "left": "Customer Category List",
+        "right": "'Release Range: All Custom' \u2014 completely controlled and editable by your organization"
+      },
+      {
+        "left": "Shared Category List (ECT)",
+        "right": "Lives in ECT and is referenced by multiple items across different master files"
+      }
+    ],
+    "rationale": "System lists ('All Categories') are read-only; Extendible lists ('Up to ##') lock Epic-reserved IDs while allowing custom IDs above that threshold; Customer lists ('All Custom') are fully customer-managed; Shared lists live in ECT."
+  },
+  {
+    "id": 63,
+    "module": "Module 10: Data Types & Category Lists",
+    "type": "mc",
+    "stem": "Your organization previously used a category value on a Customer category list in production, but clinical leadership now wants it removed from the dropdown options going forward. What must you do in Category List Maintenance?",
+    "options": [
+      "Delete the category value row completely so its ID can be reused",
+      "Edit the value's Title to 'DO NOT USE' and overwrite it with the next requested option",
+      "Deactivate the category value so it disappears from future choices while preserving historical records",
+      "Change the item's data type from Category to String"
+    ],
+    "answer": 2,
+    "rationale": "Once a category value has been used in production, you must NEVER delete it or change its meaning (which corrupts historical documentation). Deactivating the value hides it from future selection while keeping historical records intact (and its ID cannot be reused)."
+  },
+  {
+    "id": 64,
+    "module": "Module 10: Data Types & Category Lists",
+    "type": "mc",
+    "stem": "In Hyperspace, you hold down the CTRL key and left-click inside the 'Date of Birth' field on a patient's Demographics screen. What appears?",
+    "options": [
+      "The Category List Maintenance editor",
+      "The Item Information window displaying the item's INI, item number, and help text",
+      "The Workflow Engine Rule Explanation report",
+      "The Build Comparison activity"
+    ],
+    "answer": 1,
+    "rationale": "CTRL + Click in a Hyperspace field opens the Item Information window, showing the master file INI, item number, and item help text (the Hyperspace equivalent of pressing HOME, F8 in Text)."
+  },
+  {
+    "id": 65,
+    "module": "Module 10: Data Types & Category Lists",
+    "type": "mc",
+    "stem": "When inspecting the Provider (SER) 'Departments' item in Item Editor via Record Viewer, you notice its Data Type is 'Numeric' with a Networked INI of 'DEP'. Why do networked items have a Numeric data type?",
+    "options": [
+      "Because department names are always numeric codes",
+      "Because networked items store the numeric Record ID of the target record in the linked master file (DEP)",
+      "Because Epic converts all text strings into binary numbers in Chronicles",
+      "Because Numeric is the default data type for every multiple-response item"
+    ],
+    "answer": 1,
+    "rationale": "Networked items have a Numeric data type because they store the unique numeric Record ID pointing to the linked record in another master file (e.g., Department ID in DEP)."
+  }
+];
+
+const PASS_THRESHOLD = 80.0;
+const PROCTORED_SECONDS = 2 * 60 * 60; // 7200s (2 hours)
+
+let examState = {
+  questions: [],
+  currentIndex: 0,
+  responses: {}, // qId -> { locked: bool, isCorrect: bool, userChoice: any, shuffledRight?: array, seqOrder?: array }
+  flagged: {},
+  timerMode: 'proctored',
+  secondsRemaining: PROCTORED_SECONDS,
+  secondsElapsed: 0,
+  timerInterval: null,
+  finished: false
+};
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function formatTime(totalSec) {
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+}
+
+function startExam() {
+  const mode = document.getElementById('modeSelect').value;
+  const order = document.getElementById('orderSelect').value;
+
+  if (examState.timerInterval) {
+    clearInterval(examState.timerInterval);
+  }
+
+  const orderedQuestions = order === 'shuffle' ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+
+  examState = {
+    questions: orderedQuestions,
+    currentIndex: 0,
+    responses: {},
+    flagged: {},
+    timerMode: mode,
+    secondsRemaining: PROCTORED_SECONDS,
+    secondsElapsed: 0,
+    timerInterval: null,
+    finished: false
+  };
+
+  // Pre-initialize matching options and shuffled sequence steps so they stay stable per attempt
+  orderedQuestions.forEach(q => {
+    if (q.type === 'matching') {
+      const rights = q.pairs.map(p => p.right);
+      examState.responses[q.id] = {
+        locked: false,
+        isCorrect: false,
+        userChoice: ["", "", "", ""],
+        shuffledRight: shuffleArray(rights)
+      };
+    } else if (q.type === 'sequence') {
+      // Ensure initial shuffled order is not already 100% solved
+      let indices = q.steps.map((_, idx) => idx);
+      let shuffled = shuffleArray(indices);
+      if (shuffled.every((val, idx) => val === idx)) {
+        [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+      }
+      examState.responses[q.id] = {
+        locked: false,
+        isCorrect: false,
+        seqOrder: shuffled
+      };
+    } else if (q.type === 'multiselect') {
+      examState.responses[q.id] = {
+        locked: false,
+        isCorrect: false,
+        userChoice: []
+      };
+    } else {
+      examState.responses[q.id] = {
+        locked: false,
+        isCorrect: false,
+        userChoice: null
+      };
+    }
+  });
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('examHud').style.display = 'flex';
+
+  startTimer();
+  renderPalette();
+  renderQuestion();
+  updateHud();
+}
+
+function startTimer() {
+  const timerPill = document.getElementById('timerPill');
+  const timerDisplay = document.getElementById('timerDisplay');
+  timerPill.classList.remove('timer-warn', 'timer-crit');
+
+  if (examState.timerMode === 'proctored') {
+    timerDisplay.textContent = formatTime(examState.secondsRemaining);
+  } else {
+    timerDisplay.textContent = formatTime(examState.secondsElapsed);
+  }
+
+  examState.timerInterval = setInterval(() => {
+    if (examState.finished) return;
+    examState.secondsElapsed++;
+
+    if (examState.timerMode === 'proctored') {
+      examState.secondsRemaining--;
+      timerDisplay.textContent = formatTime(Math.max(0, examState.secondsRemaining));
+
+      if (examState.secondsRemaining <= 300) {
+        timerPill.classList.add('timer-crit');
+      } else if (examState.secondsRemaining <= 900) {
+        timerPill.classList.add('timer-warn');
+      }
+
+      if (examState.secondsRemaining <= 0) {
+        clearInterval(examState.timerInterval);
+        alert("Time has expired for the 2-hour proctored simulation. Your exam will now be scored.");
+        finishExam();
+      }
+    } else {
+      timerDisplay.textContent = formatTime(examState.secondsElapsed);
+    }
+  }, 1000);
+}
+
+function updateHud() {
+  const total = examState.questions.length;
+  const lockedCount = Object.values(examState.responses).filter(r => r.locked).length;
+  document.getElementById('progressDisplay').textContent = `${lockedCount} / ${total}`;
+}
+
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  examState.questions.forEach((q, idx) => {
+    const resp = examState.responses[q.id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'q-pill';
+    if (idx === examState.currentIndex) btn.classList.add('active');
+    if (resp && resp.locked) {
+      btn.classList.add(resp.isCorrect ? 'correct' : 'incorrect');
+    }
+    if (examState.flagged[q.id]) {
+      btn.classList.add('flagged');
+    }
+    btn.textContent = idx + 1;
+    btn.title = `Question ${idx + 1} — ${q.module}`;
+    btn.onclick = () => {
+      examState.currentIndex = idx;
+      renderPalette();
+      renderQuestion();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function getFormatLabel(type) {
+  switch (type) {
+    case 'mc': return 'Multiple Choice (Single Answer)';
+    case 'multiselect': return 'Multi-Select (Choose All That Apply)';
+    case 'tf': return 'True / False';
+    case 'matching': return 'Matching (4 Pairs)';
+    case 'sequence': return 'Sequence / Step Ordering';
+    default: return 'Question';
+  }
+}
+
+function renderQuestion() {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  const card = document.getElementById('questionCard');
+  const isFlagged = !!examState.flagged[q.id];
+
+  let bodyHtml = '';
+
+  if (q.type === 'mc' || q.type === 'tf') {
+    const opts = q.type === 'tf' ? ['True', 'False'] : q.options;
+    const correctIdx = q.type === 'tf' ? (q.answer === true ? 0 : 1) : q.answer;
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    bodyHtml += `<div class="options-list">`;
+    opts.forEach((optText, idx) => {
+      let cls = 'option-item';
+      let statusTag = '';
+      if (resp.locked) {
+        cls += ' locked';
+        if (idx === correctIdx) {
+          cls += ' state-correct';
+          statusTag = `<span class="option-status-tag tag-green">✓ Correct Answer</span>`;
+        } else if (resp.userChoice === idx && idx !== correctIdx) {
+          cls += ' state-incorrect';
+          statusTag = `<span class="option-status-tag tag-red">✕ Your Choice</span>`;
+        }
+      }
+      bodyHtml += `
+        <div class="${cls}" onclick="selectSingleOption(${idx})">
+          <div class="option-marker">${letters[idx]}</div>
+          <div class="option-content">${escapeHtml(optText)}</div>
+          ${statusTag}
+        </div>
+      `;
+    });
+    bodyHtml += `</div>`;
+  } else if (q.type === 'multiselect') {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    bodyHtml += `<div class="options-list">`;
+    q.options.forEach((optText, idx) => {
+      const isSelected = resp.userChoice.includes(idx);
+      const isCorrectOpt = q.answer.includes(idx);
+      let cls = 'option-item';
+      let statusTag = '';
+      let markerContent = isSelected ? '☑' : '☐';
+
+      if (resp.locked) {
+        cls += ' locked';
+        if (isSelected && isCorrectOpt) {
+          cls += ' state-correct';
+          markerContent = '✓';
+          statusTag = `<span class="option-status-tag tag-green">✓ Correct</span>`;
+        } else if (!isSelected && isCorrectOpt) {
+          cls += ' state-correct';
+          markerContent = '✓';
+          statusTag = `<span class="option-status-tag tag-green">✓ Missed Correct</span>`;
+        } else if (isSelected && !isCorrectOpt) {
+          cls += ' state-incorrect';
+          markerContent = '✕';
+          statusTag = `<span class="option-status-tag tag-red">✕ Incorrect</span>`;
+        }
+      } else if (isSelected) {
+        cls += ' selected';
+      }
+
+      bodyHtml += `
+        <div class="${cls}" onclick="toggleMultiOption(${idx})">
+          <div class="option-marker">${markerContent}</div>
+          <div class="option-content">${escapeHtml(optText)}</div>
+          ${statusTag}
+        </div>
+      `;
+    });
+    bodyHtml += `</div>`;
+
+    if (!resp.locked) {
+      bodyHtml += `
+        <div class="submit-row">
+          <span class="lock-notice">Select all options that apply, then lock in your answer.</span>
+          <button type="button" class="btn btn-primary" ${resp.userChoice.length === 0 ? 'disabled' : ''} onclick="submitMultiSelect()">
+            Submit &amp; Lock Answer
+          </button>
+        </div>
+      `;
+    }
+  } else if (q.type === 'matching') {
+    bodyHtml += `<div class="matching-table">`;
+    q.pairs.forEach((pair, pIdx) => {
+      const selectedVal = resp.userChoice[pIdx] || "";
+      const isPairCorrect = selectedVal === pair.right;
+      let rowCls = 'match-row';
+      let correctionHtml = '';
+
+      if (resp.locked) {
+        if (isPairCorrect) {
+          rowCls += ' state-correct';
+        } else {
+          rowCls += ' state-incorrect';
+          correctionHtml = `<div class="match-correction">✓ Correct Match: ${escapeHtml(pair.right)}</div>`;
+        }
+      }
+
+      bodyHtml += `
+        <div class="${rowCls}">
+          <div class="match-left">${pIdx + 1}. ${escapeHtml(pair.left)}</div>
+          <div class="match-right">
+            <select ${resp.locked ? 'disabled' : ''} onchange="updateMatchChoice(${pIdx}, this.value)">
+              <option value="">-- Select matching definition / rule --</option>
+              ${resp.shuffledRight.map(rText => `
+                <option value="${escapeAttr(rText)}" ${selectedVal === rText ? 'selected' : ''}>${escapeHtml(rText)}</option>
+              `).join('')}
+            </select>
+            ${correctionHtml}
+          </div>
+        </div>
+      `;
+    });
+    bodyHtml += `</div>`;
+
+    if (!resp.locked) {
+      const allChosen = resp.userChoice.every(v => v !== "");
+      bodyHtml += `
+        <div class="submit-row">
+          <span class="lock-notice">Match all 4 items above, then lock in your answer.</span>
+          <button type="button" class="btn btn-primary" ${!allChosen ? 'disabled' : ''} onclick="submitMatching()">
+            Submit &amp; Lock Answer
+          </button>
+        </div>
+      `;
+    }
+  } else if (q.type === 'sequence') {
+    bodyHtml += `<div class="seq-list">`;
+    resp.seqOrder.forEach((origStepIdx, posIdx) => {
+      const stepText = q.steps[origStepIdx];
+      const isPosCorrect = origStepIdx === posIdx;
+      let rowCls = 'seq-row';
+      let posFeedback = '';
+
+      if (resp.locked) {
+        if (isPosCorrect) {
+          rowCls += ' state-correct';
+          posFeedback = `<span class="option-status-tag tag-green">✓ Step #${posIdx + 1} Correct</span>`;
+        } else {
+          rowCls += ' state-incorrect';
+          posFeedback = `<span class="option-status-tag tag-red">✕ Should be Step #${origStepIdx + 1}</span>`;
+        }
+      }
+
+      bodyHtml += `
+        <div class="${rowCls}">
+          <div class="seq-num">${posIdx + 1}</div>
+          <div class="seq-text">${escapeHtml(stepText)}</div>
+          ${resp.locked ? posFeedback : `
+            <div class="seq-arrows">
+              <button type="button" class="seq-btn" ${posIdx === 0 ? 'disabled' : ''} onclick="moveSequence(${posIdx}, -1)" title="Move Up">↑ Up</button>
+              <button type="button" class="seq-btn" ${posIdx === resp.seqOrder.length - 1 ? 'disabled' : ''} onclick="moveSequence(${posIdx}, 1)" title="Move Down">↓ Down</button>
+            </div>
+          `}
+        </div>
+      `;
+    });
+    bodyHtml += `</div>`;
+
+    if (!resp.locked) {
+      bodyHtml += `
+        <div class="submit-row">
+          <span class="lock-notice">Use the Up/Down buttons to arrange the exact sequence, then lock in your answer.</span>
+          <button type="button" class="btn btn-primary" onclick="submitSequence()">
+            Submit &amp; Lock Sequence
+          </button>
+        </div>
+      `;
+    }
+  }
+
+  let rationaleHtml = '';
+  if (resp.locked) {
+    rationaleHtml = `
+      <div class="rationale-box ${resp.isCorrect ? 'res-pass' : 'res-fail'}">
+        <div class="rationale-title">
+          ${resp.isCorrect ? '✓ Correct — Answer Locked' : '✕ Incorrect — Answer Locked'}
+        </div>
+        <div class="rationale-text">${escapeHtml(q.rationale)}</div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-meta-bar">
+      <div class="q-badges">
+        <span class="badge badge-num">Question ${examState.currentIndex + 1} of ${examState.questions.length}</span>
+        <span class="badge badge-module">${escapeHtml(q.module)}</span>
+        <span class="badge badge-type">${getFormatLabel(q.type)}</span>
+        ${resp.locked ? `<span class="badge badge-locked">🔒 Locked (Restart Exam to Change)</span>` : ''}
+      </div>
+      <button type="button" class="btn btn-secondary" style="padding:5px 11px; font-size:0.8rem;" onclick="toggleFlag()">
+        ${isFlagged ? '⚑ Flagged for Review' : '⚐ Flag Question'}
+      </button>
+    </div>
+
+    <div class="q-stem">${escapeHtml(q.stem)}</div>
+
+    ${bodyHtml}
+    ${rationaleHtml}
+
+    <div class="q-footer">
+      <button type="button" class="btn btn-secondary" ${examState.currentIndex === 0 ? 'disabled' : ''} onclick="navigateQuestion(-1)">
+        ← Previous Question
+      </button>
+      <div style="display:flex; gap:10px;">
+        ${examState.currentIndex < examState.questions.length - 1
+          ? `<button type="button" class="btn btn-primary" onclick="navigateQuestion(1)">Next Question →</button>`
+          : `<button type="button" class="btn btn-success" onclick="confirmFinish()">Finish &amp; Score Exam ✓</button>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function selectSingleOption(idx) {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked) return;
+
+  const correctIdx = q.type === 'tf' ? (q.answer === true ? 0 : 1) : q.answer;
+  resp.userChoice = idx;
+  resp.isCorrect = (idx === correctIdx);
+  resp.locked = true;
+
+  updateHud();
+  renderPalette();
+  renderQuestion();
+}
+
+function toggleMultiOption(idx) {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked) return;
+
+  const pos = resp.userChoice.indexOf(idx);
+  if (pos === -1) {
+    resp.userChoice.push(idx);
+  } else {
+    resp.userChoice.splice(pos, 1);
+  }
+  renderQuestion();
+}
+
+function submitMultiSelect() {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked || resp.userChoice.length === 0) return;
+
+  const sortedUser = [...resp.userChoice].sort((a, b) => a - b);
+  const sortedKey = [...q.answer].sort((a, b) => a - b);
+  const exactMatch = sortedUser.length === sortedKey.length &&
+    sortedUser.every((val, i) => val === sortedKey[i]);
+
+  resp.isCorrect = exactMatch;
+  resp.locked = true;
+
+  updateHud();
+  renderPalette();
+  renderQuestion();
+}
+
+function updateMatchChoice(pairIdx, value) {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked) return;
+
+  resp.userChoice[pairIdx] = value;
+  renderQuestion();
+}
+
+function submitMatching() {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked) return;
+  if (!resp.userChoice.every(v => v !== "")) return;
+
+  const allCorrect = q.pairs.every((pair, idx) => resp.userChoice[idx] === pair.right);
+  resp.isCorrect = allCorrect;
+  resp.locked = true;
+
+  updateHud();
+  renderPalette();
+  renderQuestion();
+}
+
+function moveSequence(posIdx, delta) {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked) return;
+
+  const targetIdx = posIdx + delta;
+  if (targetIdx < 0 || targetIdx >= resp.seqOrder.length) return;
+
+  const arr = resp.seqOrder;
+  [arr[posIdx], arr[targetIdx]] = [arr[targetIdx], arr[posIdx]];
+  renderQuestion();
+}
+
+function submitSequence() {
+  const q = examState.questions[examState.currentIndex];
+  const resp = examState.responses[q.id];
+  if (resp.locked) return;
+
+  const isExact = resp.seqOrder.every((origIdx, posIdx) => origIdx === posIdx);
+  resp.isCorrect = isExact;
+  resp.locked = true;
+
+  updateHud();
+  renderPalette();
+  renderQuestion();
+}
+
+function toggleFlag() {
+  const q = examState.questions[examState.currentIndex];
+  examState.flagged[q.id] = !examState.flagged[q.id];
+  renderPalette();
+  renderQuestion();
+}
+
+function navigateQuestion(delta) {
+  const next = examState.currentIndex + delta;
+  if (next >= 0 && next < examState.questions.length) {
+    examState.currentIndex = next;
+    renderPalette();
+    renderQuestion();
+  }
+}
+
+function jumpNextUnanswered() {
+  const total = examState.questions.length;
+  for (let offset = 1; offset <= total; offset++) {
+    const idx = (examState.currentIndex + offset) % total;
+    const q = examState.questions[idx];
+    if (!examState.responses[q.id].locked) {
+      examState.currentIndex = idx;
+      renderPalette();
+      renderQuestion();
+      return;
+    }
+  }
+  alert("All 65 questions have been answered and locked! Click 'Score Exam' to view your final certification result.");
+}
+
+function confirmRestart() {
+  if (confirm("Restart the exam from Question 1? All current locked answers and timer progress will be cleared.")) {
+    if (examState.timerInterval) clearInterval(examState.timerInterval);
+    document.getElementById('examScreen').classList.add('hidden');
+    document.getElementById('resultsScreen').classList.add('hidden');
+    document.getElementById('examHud').style.display = 'none';
+    document.getElementById('startScreen').classList.remove('hidden');
+  }
+}
+
+function confirmFinish() {
+  const total = examState.questions.length;
+  const lockedCount = Object.values(examState.responses).filter(r => r.locked).length;
+  const unanswered = total - lockedCount;
+  let msg = "Submit and score your CLN251–252 certification exam now?";
+  if (unanswered > 0) {
+    msg = `You still have ${unanswered} unanswered question(s), which will be scored as incorrect. Submit and score the exam anyway?`;
+  }
+  if (confirm(msg)) {
+    finishExam();
+  }
+}
+
+function finishExam() {
+  examState.finished = true;
+  if (examState.timerInterval) clearInterval(examState.timerInterval);
+
+  const total = examState.questions.length;
+  let correctCount = 0;
+  const domainStats = {};
+
+  examState.questions.forEach(q => {
+    const resp = examState.responses[q.id];
+    if (!domainStats[q.module]) {
+      domainStats[q.module] = { total: 0, correct: 0 };
+    }
+    domainStats[q.module].total++;
+    if (resp && resp.locked && resp.isCorrect) {
+      correctCount++;
+      domainStats[q.module].correct++;
+    }
+  });
+
+  const pct = (correctCount / total) * 100;
+  const passed = pct >= PASS_THRESHOLD;
+
+  document.getElementById('examScreen').classList.add('hidden');
+  const resultsEl = document.getElementById('resultsScreen');
+  resultsEl.classList.remove('hidden');
+
+  let domainRowsHtml = '';
+  Object.keys(domainStats).forEach(mod => {
+    const st = domainStats[mod];
+    const modPct = Math.round((st.correct / st.total) * 100);
+    const barColor = modPct >= 80 ? '#16a34a' : '#dc2626';
+    domainRowsHtml += `
+      <div class="domain-row">
+        <div class="domain-row-top">
+          <span>${escapeHtml(mod)}</span>
+          <span style="color:${barColor}">${st.correct} / ${st.total} (${modPct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${modPct}%; background:${barColor};"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  resultsEl.innerHTML = `
+    <div class="verdict-banner ${passed ? 'pass' : 'fail'}">
+      <div>
+        <div class="verdict-status">Official CLN251–252 Certification Assessment Result</div>
+        <div class="verdict-heading">${passed ? 'PASS — Certification Ready' : 'FAIL — Below 80% Passing Score'}</div>
+        <div class="verdict-sub">
+          ${passed
+            ? 'Congratulations! You met or exceeded the 80% passing threshold required for EpicCare Ambulatory certification/accreditation.'
+            : 'Epic certification and accreditation exams require a minimum score of 80% (52 of 65). Review your missed modules below and restart to practice again.'
+          }
+        </div>
+        <div style="margin-top:14px; font-size:0.86rem; opacity:0.9;">
+          Time Elapsed: <strong>${formatTime(examState.secondsElapsed)}</strong> &nbsp;|&nbsp; Passing Standard: <strong>80.0%</strong>
+        </div>
+      </div>
+      <div class="score-circle">
+        <div class="score-big">${pct.toFixed(1)}%</div>
+        <div class="score-raw">${correctCount} / ${total} Correct</div>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <h2>Performance Breakdown by CLN251–252 Module (80% Target)</h2>
+      ${domainRowsHtml}
+      <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;">
+        <button type="button" class="btn btn-primary" onclick="returnToReview()">Review Questions &amp; Rationales</button>
+        <button type="button" class="btn btn-secondary" onclick="confirmRestart()">↺ Restart Exam from Beginning</button>
+      </div>
+    </div>
+  `;
+}
+
+function returnToReview() {
+  // Lock any remaining unanswered questions as reviewed so user can inspect all rationales
+  examState.questions.forEach(q => {
+    const resp = examState.responses[q.id];
+    if (!resp.locked) {
+      resp.locked = true;
+      resp.isCorrect = false;
+    }
+  });
+  examState.currentIndex = 0;
+  document.getElementById('resultsScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  renderPalette();
+  renderQuestion();
+}
+
+function toggleCheatSheet(show) {
+  const modal = document.getElementById('cheatModal');
+  if (show) modal.classList.add('open');
+  else modal.classList.remove('open');
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str);
+}
+</script>
+</body>
+</html>
